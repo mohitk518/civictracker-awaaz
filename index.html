@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicTracker Awaaz - bolkar shikayat</title>
+  <meta name="description" content="Voice-first civic complaints for Indian cities: speak in Hindi or English, get a complaint ID, deadline and voice status updates." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">🗣️</span> <b>CivicTracker <span class="accent">Awaaz</span></b></div>
+    <nav>
+      <button class="tab active" data-view="citizen">नागरिक</button>
+      <button class="tab" data-view="officer">अधिकारी</button>
+      <button class="tab" data-view="score">स्कोरकार्ड</button>
+    </nav>
+    <select id="lang" aria-label="Language">
+      <option value="hi-IN">हिन्दी</option>
+      <option value="en-IN">English</option>
+    </select>
+  </header>
+
+  <main>
+    <section id="citizen" class="view">
+      <p class="hint" id="hint">माइक दबाइए और अपनी शिकायत बोलिए</p>
+      <button id="mic" class="mic" aria-label="Bolkar shikayat darj karein">
+        <span class="mic-icon">🎤</span>
+        <span class="mic-label" id="micLabel">बोलकर शिकायत करें</span>
+      </button>
+      <div id="level" class="level"><i></i></div>
+      <p class="examples">जैसे: “महाकाल गेट के पीछे वाली गली में तीन दिन से नाली ओवरफ्लो हो रही है”<br/>या पूछिए: “मेरी शिकायत का क्या हुआ?”</p>
+      <p style="text-align:center"><button id="typeToggle" class="btn ghost">⌨️ लिखकर करें / Type instead</button></p>
+      <div id="transcript" class="card hidden"></div>
+      <div id="flow" class="card hidden"></div>
+      <div id="fallback" class="card hidden">
+        <p>इस ब्राउज़र में माइक नहीं चल रहा। Chrome खोलें, या यहां लिखें:</p>
+        <textarea id="typed" rows="3" placeholder="अपनी शिकायत लिखें..."></textarea>
+        <button id="typedGo" class="btn">आगे</button>
+      </div>
+      <h3>मेरी शिकायतें</h3>
+      <div id="mine" class="list"></div>
+    </section>
+
+    <section id="officer" class="view hidden">
+      <h2>वार्ड अधिकारी डैशबोर्ड</h2>
+      <p class="small">ठीक होने का निशान लगाने के लिए मरम्मत के बाद की फोटो ज़रूरी है। नागरिक के “हां, काम हो गया” बोलने पर ही शिकायत बंद होती है।</p>
+      <div id="officerList" class="list"></div>
+    </section>
+
+    <section id="score" class="view hidden">
+      <h2>विभाग स्कोरकार्ड</h2>
+      <div id="scoreTable"></div>
+    </section>
+  </main>
+
+  <footer>Prototype for Scaler × Wispr Flow “India Runs on Voice”. Built on <a href="https://github.com/mohitk518/civictracker-s-m" target="_blank" rel="noopener">CivicTracker</a>. <b>Demo data</b> is clearly marked. Data stays in this browser.</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
