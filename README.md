@@ -4,8 +4,6 @@
 
 People in small Indian cities face overflowing drains, uncollected garbage, dead streetlights and burst pipes every week, but complaint portals expect English forms, logins and exact addresses. **CivicTracker Awaaz** lets anyone file and follow up a complaint **by voice, in Hindi, English or Hinglish**, without typing a word.
 
-- **Built on our earlier project** [CivicTracker](https://github.com/mohitk518/civictracker-s-m) (live: https://civictracker-s-m.vercel.app), which has routing, deadlines and photo-proof closure behind forms. For this hackathon we wrote a new, focused **voice-first** prototype where speaking is the main way in.
-
 ## The voice flow (works end to end)
 1. Tap the big mic and speak: *“Mahakal gate ke peeche wali gali mein teen din se naali overflow ho rahi hai.”*
 2. Awaaz detects the **issue type** (garbage, drain, water, road, streetlight), **urgency** and the **spoken landmark** (“… ke peeche / ke paas / wali gali”).
@@ -33,12 +31,15 @@ No `.env` is required. `.env.example` lists optional future backend variables on
 - **Speech-to-text:** browser Web Speech API (`hi-IN`, `en-IN`), no key, no cost.
 - **Understanding:** rule-based Hindi/English/Hinglish keyword + landmark extraction (`src/nlu.js`, unit-tested). An LLM step is on the roadmap.
 - **Text-to-speech:** browser `speechSynthesis` in the user’s language.
-- **Data:** stored in the browser (localStorage) for the prototype. **Demo data is clearly labelled.** Production plan: sync to the CivicTracker Supabase backend.
+- **Data:** stored in the browser (localStorage) for the prototype. **Demo data is clearly labelled.** Production plan: a shared Supabase backend.
 
 ## Honest limits
 - Speech recognition quality depends on the browser (best in Chrome); Web Speech API may send audio to the browser vendor’s service.
 - Ward assignment uses three demo wards; real ward boundaries come from municipal GIS data.
 - Prototype data is per-browser; there is no shared server yet.
+
+## Disclosure
+AI coding tools were used during development.
 
 ## Team SANT
 Mohit Katara · Brajesh Meena — UEC Ujjain
